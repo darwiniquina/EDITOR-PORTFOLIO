@@ -6,8 +6,7 @@ export const PERSON_ID = `${MAIN_SITE_URL}/#darwin-iquina`;
 export const NAME = "Darwin Iquiña";
 export const EMAIL = "darwiniquina@gmail.com";
 export const TITLE = `${NAME} | Video Editor`;
-// TODO: replace with confirmed copy before launch. Keep it factual, no invented clients or results.
-export const DESCRIPTION = "Portfolio of Darwin Iquiña, a video editor. Selected edits and credits.";
+export const DESCRIPTION = "Darwin Iquiña is a video editor. Short-form reels, UGC and product videos, talking-head edits and captions. Selected work below.";
 // Shown in the hero banner as the opening hook. Keep it a craft statement, not a results claim.
 // Two lines, each split so its key phrase can be drawn as a highlighted selection.
 export const HOOK_1 = { before: "Your content deserves", mark: "attention", after: "." };
@@ -37,8 +36,8 @@ export const CTA_HREF = `mailto:${EMAIL}?subject=Video%20project`;
 export const REEL: string | null = "/banner.mp4";
 export const REEL_POSTER = "/banner-poster.webp";
 
-// Flip to true at launch. While false, every page is noindex so placeholder content stays out of search.
-export const INDEXABLE = false;
+// Set to true at launch. While false, every page is noindex so placeholder content stays out of search.
+export const INDEXABLE = true;
 
 export const SAME_AS = [
   MAIN_SITE_URL,
