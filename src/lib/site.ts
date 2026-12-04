@@ -50,4 +50,5 @@ export const CATEGORIES = {
   ugc: "UGC",
   "talking-heads": "Talking heads",
   "real-estate": "Real estate",
+  vlogs: "Vlogs",
 } as const;
