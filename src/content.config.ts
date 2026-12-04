@@ -9,7 +9,7 @@ const work = defineCollection({
   schema: z.object({
     title: z.string(),
     order: z.number(),
-    category: z.enum(["ugc", "talking-heads", "real-estate", "vlogs"]).optional(),
+    category: z.enum(["ugc", "talking-heads", "real-estate", "vlogs", "commercials"]).optional(),
     client: z.string().optional(),
     year: z.number().optional(),
     role: z.string().optional(),
