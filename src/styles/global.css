@@ -20,23 +20,29 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   /* Mono is kept for small technical labels such as project numbers. */
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --color-bg: #0a0a0a;
-  --color-fg: #f2f2f2;
-  --color-muted: #8a8a8a;
-  --color-line: rgb(255 255 255 / 0.2);
-  --color-surface: #171717;
-  /* Dark-theme accent from the darcoded brand. */
-  --color-accent: #b49aff;
+  /* Dark theme of "The Ledger Poster" (see DESIGN.md): night green ground, mint accent. */
+  --color-bg: #08130f;
+  --color-fg: #fdfdff;
+  --color-muted: #a9c4b8;
+  --color-line: rgb(253 253 255 / 0.2);
+  --color-surface: #0f1f19;
+  --color-accent: #5fd3a6;
+  /* Fixed in both themes: the ledger green field and its highlights, white type on it holds 5:1. */
+  --color-field: #0f7a55;
+  --color-field-deep: #0a5a3f;
+  --color-lip: #5fd3a6;
+  --color-snow: #fdfdff;
+  --color-ink: #0b1713;
 }
 
-/* Light theme uses the darcoded brand colors. Utilities read these variables, so overriding them is enough. */
+/* Light theme: snowy white ground, deeper green (6.5:1) for text-sized accents. Utilities read these variables, so overriding them is enough. */
 :root[data-theme="light"] {
-  --color-bg: #ffffff;
-  --color-fg: #0a0a0a;
-  --color-muted: #6b6b6b;
-  --color-line: rgb(0 0 0 / 0.15);
-  --color-surface: #f0eef5;
-  --color-accent: #6847c7;
+  --color-bg: #fdfdff;
+  --color-fg: #0b1713;
+  --color-muted: #4a5f57;
+  --color-line: rgb(11 23 19 / 0.15);
+  --color-surface: #eaf3ee;
+  --color-accent: #0b6b49;
   color-scheme: light;
 }
 
@@ -49,6 +55,21 @@
   background-color: transparent;
   --color-fg: #f2f2f2;
   --color-muted: rgb(255 255 255 / 0.75);
+}
+
+/* Fine film grain (SVG turbulence, tiled), as on the main portfolio's green cabinets. */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.02 0 0 0 0 0.18 0 0 0 0 0.1 0 0 0 0.5 0'/%3E%3C/filter%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.85 0 0 0 0 0.6 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23l)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--color-field);
+  color: var(--color-snow);
+}
+
+/* The light-theme logo is dark; over the dark hero it is flipped to white. */
+#site-header[data-overlay][data-top] img.show-light {
+  filter: invert(1);
 }
 
 /* Show an element in one theme only (logo variants, toggle label). */
@@ -86,13 +107,13 @@ a:focus-visible {
   }
 }
 
-/* Ticks follow the theme text colour: white on dark, dark violet on light. */
+/* Ticks follow the theme text colour: white on dark, ledger green on light. */
 #ruler {
   --ruler: var(--color-fg);
 }
 
 :root[data-theme="light"] #ruler {
-  --ruler: #8b7cf0;
+  --ruler: var(--color-field);
 }
 
 .ruler-ticks {

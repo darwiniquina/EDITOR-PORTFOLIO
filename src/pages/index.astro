@@ -12,24 +12,26 @@ const chips = Object.entries(CATEGORIES).filter(([key]) => work.some((w) => w.da
 <Base overlay>
   {/* The poster is a real img so it also shows when the video is hidden (reduced motion) or still loading. */}
   {/* -mt-16 pulls the hero up under the 64px (h-16) header, which is see-through at the top; the heights include that 64px. */}
-  <section class="relative -mt-16 h-[484px] w-full overflow-hidden bg-neutral-900 md:h-svh md:max-h-[56rem] md:min-h-[544px]">
+  <section class="relative -mt-16 h-[484px] w-full overflow-hidden bg-ink md:h-svh md:max-h-[56rem] md:min-h-[544px]">
     <img src={REEL_POSTER} alt="" width="1920" height="720" fetchpriority="high" class="absolute inset-0 h-full w-full object-cover" />
     {REEL && <video src={REEL} poster={REEL_POSTER} autoplay muted loop playsinline preload="metadata" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover"></video>}
-    {/* Dark layer keeps the footage from competing with the text. Heavier at the bottom where the text sits. */}
-    <div class="absolute inset-0 bg-black/78 backdrop-blur-[2px] bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+    {/* Green tint keeps the footage from competing with the text. Heavier at the bottom where the text sits. */}
+    <div class="absolute inset-0 bg-[#08130f]/72 backdrop-blur-[2px] bg-gradient-to-t from-[#08130f]/80 via-transparent to-transparent"></div>
+    {/* Fine grain over the tint, the same texture as the main site's green cabinets. */}
+    <div aria-hidden="true" class="grain absolute inset-0 opacity-40"></div>
     <div class="absolute inset-0 flex flex-col items-center justify-center px-5 text-center text-white">
       <h1 class="max-w-[22ch] text-balance text-[clamp(2rem,6vw,6rem)] font-bold leading-[0.95] tracking-tighter">
         <span class="block">
-          {HOOK_1.before}{" "}<span class="bg-[#7c6fe0] px-[0.15em] [box-decoration-break:clone]">{HOOK_1.mark}</span>{HOOK_1.after}
+          {HOOK_1.before}{" "}<span class="bg-field px-[0.15em] [box-decoration-break:clone]">{HOOK_1.mark}</span>{HOOK_1.after}
         </span>
         <span class="mt-[0.2em] block">
           {HOOK_2.before}{" "}
           {/* Selection-box look: corner handles and a cursor. Decorative parts are aria-hidden. */}
-          <span class="relative mx-1 inline-block bg-[#7c6fe0] px-[0.15em]">
+          <span class="relative mx-1 inline-block bg-field px-[0.15em]">
             {HOOK_2.mark}
             {/* Sizes in em so the handles and cursor grow with the headline. */}
-            <span aria-hidden="true" class="absolute -left-[0.12em] -top-[0.12em] h-[0.2em] w-[0.2em] rounded-full border-2 border-white bg-[#3b5bdb]"></span>
-            <span aria-hidden="true" class="absolute -bottom-[0.12em] -right-[0.12em] h-[0.2em] w-[0.2em] rounded-full border-2 border-white bg-[#3b5bdb]"></span>
+            <span aria-hidden="true" class="absolute -left-[0.12em] -top-[0.12em] h-[0.2em] w-[0.2em] rounded-full border-2 border-snow bg-lip"></span>
+            <span aria-hidden="true" class="absolute -bottom-[0.12em] -right-[0.12em] h-[0.2em] w-[0.2em] rounded-full border-2 border-snow bg-lip"></span>
             <svg aria-hidden="true" viewBox="0 0 24 24" class="absolute -bottom-[0.5em] -right-[0.4em] h-[0.5em] w-[0.5em] drop-shadow">
               <path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round" />
             </svg>
@@ -37,7 +39,7 @@ const chips = Object.entries(CATEGORIES).filter(([key]) => work.some((w) => w.da
           {HOOK_2.after}
         </span>
       </h1>
-      <a href="#contact" class="group mt-10 inline-flex items-center gap-2 rounded-md bg-white px-5 py-3 font-bold text-black hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+      <a href="#contact" class="group mt-10 inline-flex items-center gap-2 rounded-lg bg-snow px-5 py-3 font-bold text-ink transition-colors hover:bg-ink hover:text-snow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-snow">
         {CTA_TEXT}
         {/* Lucide arrow-right, inlined like the theme icons. */}
         <svg class="h-5 w-5 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -48,12 +50,12 @@ const chips = Object.entries(CATEGORIES).filter(([key]) => work.some((w) => w.da
   </section>
 
   {/* Vertical reels: 9:16 cards. Clips loop on their own; hovering a card darkens it with a play button. Clicking opens the video in a modal; the link still works as a normal page link (new tab, no JS). */}
-  {/* Big type selector. A purple block (same colour as the hero highlight) slides under the active option. */}
+  {/* Big type selector. A green block (same colour as the hero highlight) slides under the active option. */}
   <div class="mt-12 px-5 md:pr-14">
     <div id="filters" role="group" aria-label="Filter by type" class="group relative flex items-center gap-x-1 overflow-x-auto border-y-2 border-fg py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:gap-y-1 md:overflow-visible md:py-4">
-      <span id="filter-pill" aria-hidden="true" class="absolute left-0 top-0 h-0 w-0 bg-[#7c6fe0] transition-[left,top,width,height] duration-300 ease-out motion-reduce:transition-none">
-        <span class="absolute -left-1.5 -top-1.5 h-3 w-3 rounded-full border-2 border-white bg-[#3b5bdb]"></span>
-        <span class="absolute -bottom-1.5 -right-1.5 h-3 w-3 rounded-full border-2 border-white bg-[#3b5bdb]"></span>
+      <span id="filter-pill" aria-hidden="true" class="absolute left-0 top-0 h-0 w-0 bg-field transition-[left,top,width,height] duration-300 ease-out motion-reduce:transition-none">
+        <span class="absolute -left-1.5 -top-1.5 h-3 w-3 rounded-full border-2 border-snow bg-lip"></span>
+        <span class="absolute -bottom-1.5 -right-1.5 h-3 w-3 rounded-full border-2 border-snow bg-lip"></span>
       </span>
       {
         [["all", "All", work.length], ...chips.map(([key, label]) => [key, label, work.filter((w) => w.data.category === key).length])].map(([key, label, count], i) => (
@@ -97,7 +99,7 @@ const chips = Object.entries(CATEGORIES).filter(([key]) => work.some((w) => w.da
   <section id="about" class="mt-24 scroll-mt-20 px-5 md:pr-14">
     <div class="border-y-2 border-fg py-10 md:py-14">
       <h2 class="text-balance text-3xl font-bold leading-tight md:text-5xl">
-        What I can do for your <span class="bg-[#7c6fe0] px-2 text-white [box-decoration-break:clone]">content</span>
+        What I can do for your <span class="bg-field px-2 text-snow [box-decoration-break:clone]">content</span>
       </h2>
       <p class="mt-5 max-w-xl text-muted">{ABOUT_LINE}</p>
       <ul class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
@@ -142,8 +144,8 @@ const chips = Object.entries(CATEGORIES).filter(([key]) => work.some((w) => w.da
   {/* Ruler scrollbar. Ticks are decorative; the labels are real links, and click or drag on the ruler seeks. Desktop only. The strip is the only part that catches the mouse, and the labels appear when it is hovered. */}
   <nav id="ruler" aria-label="Page sections" class="group pointer-events-none fixed bottom-0 right-0 top-16 z-40 hidden w-40 touch-none md:block">
     <div aria-hidden="true" class="ruler-ticks pointer-events-auto absolute inset-y-0 right-0 w-12"></div>
-    <span id="ruler-thumb" aria-hidden="true" class="absolute right-0 top-0 h-0.5 w-9 bg-[#7c6fe0]">
-      <span class="absolute -left-1.5 -top-[5px] h-3 w-3 rounded-full border-2 border-white bg-[#3b5bdb]"></span>
+    <span id="ruler-thumb" aria-hidden="true" class="absolute right-0 top-0 h-0.5 w-9 bg-field">
+      <span class="absolute -left-1.5 -top-[5px] h-3 w-3 rounded-full border-2 border-snow bg-lip"></span>
     </span>
     {
       [["#", "Top"], ["#filters", "Work"], ["#contact", "Contact"]].map(([href, label]) => (

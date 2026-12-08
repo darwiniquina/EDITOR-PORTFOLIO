@@ -85,23 +85,23 @@ const graph = {
     <script type="application/ld+json" set:html={JSON.stringify(graph).replaceAll("<", "\\u003c")} />
   </head>
   <body class="min-h-screen">
-    <header id="site-header" data-overlay={overlay || undefined} data-top={overlay || undefined} class="sticky top-0 z-50 flex items-center justify-between h-16 bg-bg px-5 font-mono text-xs font-bold uppercase tracking-tight sm:text-sm md:text-xl transition-[transform,background-color] duration-300 data-[hidden]:-translate-y-full motion-reduce:transition-none">
+    <header id="site-header" data-overlay={overlay || undefined} data-top={overlay || undefined} class="sticky top-0 z-50 flex items-center justify-between h-16 bg-bg px-5 text-sm font-bold sm:text-base md:text-lg transition-[transform,background-color] duration-300 data-[hidden]:-translate-y-full motion-reduce:transition-none">
       <a href="/" class="flex items-center gap-2 whitespace-nowrap text-fg md:gap-3">
         <img src="/darcoded-monogram-white.svg" alt="" width="28" height="28" class="show-dark h-6 w-6 md:h-8 md:w-8" />
-        <img src="/darcoded-monogram-color.svg" alt="" width="28" height="28" class="show-light h-6 w-6 md:h-8 md:w-8" />
+        <img src="/darcoded-monogram-black.png" alt="" width="28" height="28" class="show-light h-6 w-6 md:h-8 md:w-8" />
         {NAME}
       </a>
-      <nav class="flex items-center gap-3 text-muted sm:gap-4 md:gap-8">
-        <a href="/#filters" class="hover:text-fg">Work</a>
-        <a href="/#about" class="hover:text-fg">About</a>
-        <a href="#contact" class="hover:text-fg">Contact</a>
+      <nav class="flex items-center gap-1 text-muted md:gap-2">
+        <a href="/#filters" class="rounded-lg px-2 py-1.5 hover:bg-fg/10 hover:text-fg md:px-3">Work</a>
+        <a href="/#about" class="rounded-lg px-2 py-1.5 hover:bg-fg/10 hover:text-fg md:px-3">About</a>
+        <a href="#contact" class="rounded-lg px-2 py-1.5 hover:bg-fg/10 hover:text-fg md:px-3">Contact</a>
         {/* Icon only on phones so the row still fits at 375px, text label from md up. */}
-        <a href="/Darwin-Iquina-Resume.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF)" class="flex items-center gap-2 hover:text-fg">
+        <a href="/Darwin-Iquina-Resume.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF)" class="flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-fg/10 hover:text-fg md:px-3">
           <svg class="h-5 w-5 md:h-6 md:w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS.Resume} />
           <span class="hidden md:inline">Resume</span>
         </a>
         {/* Same Sun and Moon icons (lucide, stroke 1.8) as the main portfolio, inlined so no icon library ships. */}
-        <button id="theme-toggle" type="button" aria-label="Switch theme" class="hover:text-fg focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-accent">
+        <button id="theme-toggle" type="button" aria-label="Switch theme" class="rounded-lg p-1.5 hover:bg-fg/10 hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
           <svg class="show-dark h-5 w-5 md:h-7 md:w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
@@ -126,10 +126,10 @@ const graph = {
       <div class="grid gap-10 border-y-2 border-fg py-10 md:grid-cols-[1.15fr_0.85fr] md:gap-16 md:py-14">
         <div>
           <h2 class="text-balance text-3xl font-bold leading-tight md:text-5xl">
-            Have a <span class="bg-[#7c6fe0] px-2 text-white [box-decoration-break:clone]">video</span> in mind?
+            Have a <span class="bg-field px-2 text-snow [box-decoration-break:clone]">video</span> in mind?
           </h2>
           <p class="mt-5 max-w-xl text-muted">Send me the idea, the platform and any footage you have. A rough brief is enough to start.</p>
-          <a href={FORM_URL} target="_blank" rel="noopener noreferrer" class="group mt-8 inline-flex items-center gap-2 rounded-md bg-fg px-5 py-3 font-bold text-bg hover:opacity-90">
+          <a href={FORM_URL} target="_blank" rel="noopener noreferrer" class="group mt-8 inline-flex items-center gap-2 rounded-lg bg-field px-5 py-3 font-bold text-snow hover:bg-field-deep">
             Let's work together
             {/* Lucide arrow-up-right: the form opens in a new tab. */}
             <svg class="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
